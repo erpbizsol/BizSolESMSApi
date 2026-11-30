@@ -19,6 +19,7 @@ namespace Bizsol_ESMS_API.Service
                 parameters.Add("p_MRNNo", "");
                 parameters.Add("p_OrderNo", "");
                 parameters.Add("p_ChallanNo", "");
+                parameters.Add("p_PreGatePassNo", "");
 
                 var result = await conn.QueryAsync<dynamic>("USP_PrefixConfiguration", parameters, commandType: CommandType.StoredProcedure);
 
@@ -34,6 +35,7 @@ namespace Bizsol_ESMS_API.Service
                 parameters.Add("p_MRNNo", PrefixConfiguration.MRNNo);
                 parameters.Add("p_OrderNo", PrefixConfiguration.OrderNo);
                 parameters.Add("p_ChallanNo", PrefixConfiguration.ChallanNo);
+                parameters.Add("p_PreGatePassNo", PrefixConfiguration.PreGatePassNo);
 
                 var result = await conn.QueryFirstOrDefaultAsync<dynamic>("USP_PrefixConfiguration", parameters, commandType: CommandType.StoredProcedure);
                 return result;
