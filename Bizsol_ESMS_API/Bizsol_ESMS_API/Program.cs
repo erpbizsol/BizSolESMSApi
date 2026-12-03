@@ -70,6 +70,7 @@ builder.Services.AddTransient<IPdfExtractionService, PdfExtractionService>();
 builder.Services.AddTransient<IStockAuditmaster, StockAuditmasterService>();
 builder.Services.AddTransient<IWarehouseStockTransferService, WarehouseStockTransferService>();
 builder.Services.AddTransient<IAccountAppIntegration, AccountAppIntegrationService>();
+builder.Services.AddTransient<IDocumentMaster, DocumentMasterService>();
 
 builder.WebHost.ConfigureKestrel(options =>
 {

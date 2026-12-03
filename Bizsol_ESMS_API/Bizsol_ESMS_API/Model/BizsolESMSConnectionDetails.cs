@@ -10,6 +10,7 @@ namespace Bizsol_ESMS_API.Model
         //public string? ERPDB_Name { get; set; }
         //public string? ERPMainDB_Name { get; set; }
         public int UserMaster_Code { get; set; }
+        public string? DocDBConStr { get; set; }
         public string? AuthToken { get; set; } = "";
     }
 }
