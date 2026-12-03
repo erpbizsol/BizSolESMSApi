@@ -5,5 +5,6 @@
         public string? MRNNo { get; set; } = "";
         public string? OrderNo { get; set; } = "";
         public string? ChallanNo { get; set; } = "";
+        public string? PreGatePassNo { get; set; } = "";
     }
 }
