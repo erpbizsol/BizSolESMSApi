@@ -1885,6 +1885,7 @@ namespace Bizsol_ESMS_API.Controllers.Master
                 return StatusCode(500, ex.Message);
             }
         }
+
         [HttpPost]
         [Route("UpdateIsInvoicedInDMS")]
         public async Task<IActionResult> UpdateIsInvoicedInDMS([FromQuery] int p_DispatchMaster_Code, [FromQuery] string IsInvoicedInDMS)
@@ -1895,8 +1896,8 @@ namespace Bizsol_ESMS_API.Controllers.Master
                     return BadRequest("Invalid Code");
 
                 IsInvoicedInDMS = (IsInvoicedInDMS ?? string.Empty).Trim().ToUpper();
-                if (IsInvoicedInDMS != "Y" && IsInvoicedInDMS != "N")
-                    return BadRequest("IsInvoicedInDMS must be 'Y' or 'N'");
+                if (IsInvoicedInDMS != "Y" && IsInvoicedInDMS != "N" && IsInvoicedInDMS != "C")
+                    return BadRequest("IsInvoicedInDMS must be 'Y', 'N' or 'C'");
 
                 var _bizsolESMSConnectionDetails = CommonFunctions.InitializeERPConnection(HttpContext);
                 if (_bizsolESMSConnectionDetails.DefultMysqlTemp != null)
