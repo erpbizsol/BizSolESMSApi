@@ -559,6 +559,13 @@ namespace Bizsol_ESMS_API.Service
 
                 DynamicParameters parameters = new DynamicParameters();
                 parameters.Add("P_Code", model.Code);
+                parameters.Add("p_jsonHeader", jsonHeader);
+                parameters.Add("p_jsonLines", jsonLines);
+                var creditCheck = await conn.QueryFirstOrDefaultAsync<dynamic>("USP_ValidateInvoiceCreditLimit", parameters, commandType: CommandType.StoredProcedure);
+                if (creditCheck != null && !Convert.ToString(creditCheck.Status ?? creditCheck.status).Equals("Y", StringComparison.OrdinalIgnoreCase))
+                    return creditCheck;
+
+                parameters.Add("P_Code", model.Code);
                 parameters.Add("P_UserMaster_Code", UserMaster_Code);
                 parameters.Add("p_jsonHeader", jsonHeader);
                 parameters.Add("p_jsonLines", jsonLines);
