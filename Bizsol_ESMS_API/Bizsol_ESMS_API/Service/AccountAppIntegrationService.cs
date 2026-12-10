@@ -47,6 +47,25 @@ namespace Bizsol_ESMS_API.Service
 
             }
         }
+        public async Task<IEnumerable<dynamic>> GetAccountAppIntegrationData(BizsolESMSConnectionDetails _bizsolESMSConnectionDetails, string template, string fromDate, string toDate)
+        {
+
+            using (IDbConnection conn = new MySqlConnection(_bizsolESMSConnectionDetails.DefultMysqlTemp))
+            {
+
+                DynamicParameters parameters = new DynamicParameters();
+                parameters.Add("Operation", "Transfer");
+                parameters.Add("p_Template", template);
+                parameters.Add("p_FromDate", fromDate);
+                parameters.Add("p_ToDate", toDate);
+                parameters.Add("p_UserMaster_Code", 0);
+                parameters.Add("O_Message", dbType: DbType.String, direction: ParameterDirection.Output, size: 255);
+                parameters.Add("O_Status", dbType: DbType.String, direction: ParameterDirection.Output, size: 255);
+                var result = await conn.QueryAsync<dynamic>(sp_name, parameters, commandType: CommandType.StoredProcedure);
+                return result.ToList();
+
+            }
+        }
 
         public async Task<IEnumerable<dynamic>> SyncToSqlServer(BizsolESMSConnectionDetails _bizsolESMSConnectionDetails, string template, string templateName, string fromDate, string toDate, List<string> codes, int userCode = 0)
         {
@@ -87,7 +106,7 @@ namespace Bizsol_ESMS_API.Service
             };
 
             // 2. MySQL view rows (same proc jo grid ke liye chalta hai)
-            var rows = (await GetAccountAppIntegrationTemplateData(_bizsolESMSConnectionDetails, template, fromDate, toDate)).ToList();
+            var rows = (await GetAccountAppIntegrationData(_bizsolESMSConnectionDetails, template, fromDate, toDate)).ToList();
             if (rows.Count == 0) return Fail("Record not found.");
             var first = (IDictionary<string, object>)rows[0];
             if (first.ContainsKey("Status") && Convert.ToString(first["Status"]) == "N") return Fail("Invalid template.");
